@@ -1,0 +1,17 @@
+<% if false %>
+    <%= render(ExampleComponent.new(title: "my title")) do %>
+    Hello, World!
+    <% end %>
+<% end %>
+
+<div class="m-auto cover-container">
+    <h1>Consulta el tiempo en tu ciudad.</h1>
+    <p class="lead">
+        Esta aplicación te permite conocer la previsión meteorológica actual en cualquier ciudad de España. Busca tu ubicación, descubre el pronóstico actualizado y accede a información detallada sobre el clima local de forma sencilla y rápida.
+    </p>
+    <p class="lead" data-controller="geolocation">
+        <button class="btn btn-lg btn-dark fw-bold border-dark bg-dark" data-action="geolocation#search">Ver pronóstico</button>
+        <span class="spinner-border spinner-border-sm d-none" data-geolocation-target="loading"></span>
+        <span data-geolocation-target="city" class="mt-2"></span>
+    </p>
+</div>
