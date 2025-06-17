@@ -1,9 +1,9 @@
 # Weather Checker - Consulta el tiempo en tu zona ☀️🌧️
 
-Aplicación web desarrollada en Ruby 3.3.8 y Rails 8.0.2 para consultar el pronóstico meteorológico en tu ubicación actual o en cualquier ciudad de España.
+Aplicación web desarrollada en Ruby 3.3.8 y Rails 8.0.2 para consultar el pronóstico meteorológico en tu ubicación actual de España.
 
 ## Características principales
-- Detección automática de tu ubicación mediante geolocalización y Nominatim (OpenStreetMap)
+- Detección automática de tu ubicación mediante Nominatim (OpenStreetMap)
 - Consulta del tiempo actual y pronóstico usando la API pública de AEMET ([el-tiempo.net/api](https://www.el-tiempo.net/api))[1]
 - Interfaz sencilla y responsive
 - Uso de componentes reutilizables con ViewComponent
@@ -25,18 +25,15 @@ Aplicación web desarrollada en Ruby 3.3.8 y Rails 8.0.2 para consultar el pron�
 
 ## ¿Cómo funciona?
 1. En la página principal, pulsa el botón para localizar tu ubicación.
-2. El sistema obtiene tus coordenadas y las convierte en el nombre de tu ciudad usando Nominatim.
+2. El sistema obtiene tus coordenadas y las convierte en el nombre de tu ciudad y provincia usando Nominatim.
 3. Se redirige automáticamente al controlador `weather`, que consulta la API de AEMET para mostrar el pronóstico meteorológico de tu zona.
 
 ## Instalación y uso
 
-git clone https://github.com/tu-usuario/weather-checker.git
-cd weather-checker
+git clone https://github.com/Pillado84/weather.git
+cd weather
 bundle install
-rails db:setup
 rails server
-
-text
 Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
 ## Estructura principal del proyecto
@@ -51,7 +48,3 @@ Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
 - Datos meteorológicos: © AEMET, Gobierno de España[1]
 - Geolocalización: © OpenStreetMap contributors, ODbL 1.0[6]
-
----
-
-¿Quieres añadir ejemplos de uso, capturas de pantalla o instrucciones para despliegue en producción?
