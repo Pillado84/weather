@@ -10,21 +10,16 @@ class AemetService
     code_province = get_code_province
     cod_geo = get_cod_geo
 
-    if code_province || cod_geo["error"].present?
-      return "No se encontró el código de la provincia o municipio"
+    if code_province == true
+      data = { error: "No se encontró la provincia especificada" }
+    elsif cod_geo == true
+      url = "#{base_uri}/provincias/#{code_province}"
+      data = get_weather(url)
     else
-        url = "#{base_uri}/provincias/#{code_province}/municipios/#{cod_geo}"
-        response = HTTParty.get(url)
-        if response.success?
-          data = response.parsed_response
-          unless data.present?
-            return { error: "No se encontraron datos del clima" }
-          end
-          # Procesar los datos del clima
-        else
-          nil
-        end
+      url = "#{base_uri}/provincias/#{code_province}/municipios/#{cod_geo}"
+      data = get_weather(url)
     end
+    data
   end
 
   private
@@ -45,21 +40,17 @@ class AemetService
     cod_province = nil
     error = false
     begin
-        response = HTTParty.get(url)
-        if response.success?
-          data = response.parsed_response
-          province = data["provincias"].find { |p| p["NOMBRE_PROVINCIA"].casecmp?(translate_provinces(@province)) }
-          cod_province = province ? province["CODPROV"] : nil
-        end
+      response = HTTParty.get(url)
+      if response.success?
+        data = response.parsed_response
+        province = data["provincias"].find { |p| p["NOMBRE_PROVINCIA"].casecmp?(translate_provinces(@province)) }
+        cod_province = province ? province["CODPROV"] : nil
+      end
     rescue
-        error = true
+      error = true
     end
 
-    if error
-      error
-    else
-      cod_province
-    end
+    error ? error : cod_province
   end
 
   def get_cod_geo
@@ -67,22 +58,33 @@ class AemetService
     error = nil
     municipality = nil
 
-    if code_province["error"].present?
-        error = "No se encontró el código de la provincia"
+    if code_province
+      error = true
     else
-        url = "#{base_uri}/provincias/#{code_province}/municipios"
+      url = "#{base_uri}/provincias/#{code_province}/municipios"
+      begin
         response = HTTParty.get(url)
         if response.success?
           data = response.parsed_response
           municipality = data["municipios"].find { |m| m["NOMBRE_CAPITAL"].casecmp?(@city) }
           municipality = municipality ? municipality["COD_GEO"] : nil
         end
+      rescue
+        error = true
+      end
     end
 
-    if error.nil?
-      municipality
-    else
-      { error: error }
+    error ? error : municipality
+  end
+
+  def get_weather(url)
+    response = HTTParty.get(url)
+    if response.success?
+      data = response.parsed_response
+      unless data.present?
+        data = { error: "No se encontraron datos del clima" }
+      end
     end
+    data
   end
 end
