@@ -1,4 +1,17 @@
-<h1>El tiempo en <%= @city %> | <%= @province %></h1>
+<h1><%= @weather_data['title'] %></h1>
+<h2>Hoy</h2>
+<p>
+    <%= @weather_data['today']['p'] %>
+</p>
+<div>
+    <h3>Temperaturas</h3>
+    <p>Máxima: <%= @resultado[:max] %>°C</p>
+    <p>Mínima: <%= @resultado[:min] %>°C</p>
+</div>
+<h2>Mañana</h2>
+<p>
+    <%= @weather_data['tomorrow']['p'] %>
+</p>
 <!-- Mostrar el pronóstico usando @weather_data -->
 <%= debug(@weather_data) %>
 <%#= @weather_data %>
